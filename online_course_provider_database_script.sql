@@ -1,39 +1,49 @@
--- Database for an online course provider
--- for full execution use ctrl+a , alt+x
--- add a line and execute to see if that solves a simple error
--- might have to execute indiviual staements instead of one large portion 
+-- =========================================
+-- ONLINE COURSE PROVIDER DATABASE
+-- =========================================
 
-create database if not exists ocp_courses;
-use ocp_courses;
+CREATE DATABASE IF NOT EXISTS 2_ocp;
+USE 2_ocp;
 
-create table Employee (
-employee_ID INT not NULL,
-name VARCHAR (50) not NULL,
-age INT,
-department VARCHAR (50),
-salary DECIMAL (6,2),
-birthday DATE,
-eligible_for_bonus BOOLEAN
+CREATE TABLE Employee (
+    employee_id INT PRIMARY KEY,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    email VARCHAR(100) NOT NULL
 );
 
-create table if not exists Course (
-course_id INT,
-course_name VARCHAR (100),
-description VARCHAR (255)
+CREATE TABLE Instructor (
+    instructor_id INT PRIMARY KEY,
+    instructor_name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL
 );
 
-insert into Course
-values
-(1, 'Intro to SQL', 'An introductory course on SQL and data'),
-(2, 'Intro to Python', 'A beginner friendly course on Python');
+CREATE TABLE Course (
+    course_id INT PRIMARY KEY,
+    course_name VARCHAR(100) NOT NULL,
+    description VARCHAR(255),
+    instructor_id INT NOT NULL,
 
-create table Instructor (
-instructor_id INT,
-instructor_name VARCHAR (100),
-email VARCHAR (255)
+    CONSTRAINT fk_course_instructor
+    FOREIGN KEY (instructor_id)
+    REFERENCES Instructor(instructor_id)
 );
 
-insert into instructor
-values
+INSERT INTO Employee
+(employee_id, first_name, last_name, email)
+VALUES
+(1, 'John', 'Smith', 'john.smith@example.com'),
+(2, 'Sarah', 'Jones', 'sarah.jones@example.com'),
+(3, 'David', 'Brown', 'david.brown@example.com');
+
+INSERT INTO Instructor
+(instructor_id, instructor_name, email)
+VALUES
 (1, 'Alison Johnson', 'a.johnson@example.com'),
 (2, 'Bob McDonald', 'b.mcdonald@example.com');
+
+INSERT INTO Course
+(course_id, course_name, description, instructor_id)
+VALUES
+(1, 'Intro to SQL', 'An introductory course on SQL and data', 1),
+(2, 'Intro to Python', 'A beginner friendly course on Python', 2);
